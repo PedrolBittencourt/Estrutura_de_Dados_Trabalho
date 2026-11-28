@@ -70,7 +70,7 @@ partidas.csv
 
 ## Principais TADs
 
-Os TADs sÃ£o opacos: as `struct` são definidas no `.c` e são acessadas pelas funções declaradas no `.h`.
+Os TADs são opacos: as `struct` são definidas no `.c` e são acessadas pelas funções declaradas no `.h`.
 
 - **Team**: Na estrutura possui a identificação dos times pelo ID e nome, e estatísticas acumuladas como: vitórias, empates, derrotas, gols marcados e gols sofridos. Oferece `team_register_result`, que registra o resultado de uma partida, e também possui `team_goal_difference` e `team_points`. O saldo de gols e os pontos ganhos não são armazenados e sim são calculados a partir dos demais campos. Além disso, oferece `team_ranks_before`, que fica responsável por implementar os critérios de classificação.
   
