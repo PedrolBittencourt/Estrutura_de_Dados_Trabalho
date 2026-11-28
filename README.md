@@ -1,49 +1,49 @@
 # Estrutura_de_Dados_Trabalho
 Repositório para Postagem do Trabalho da Matéria de Estrutura de Dados
 
-# Fechando o Campeonato
-
-Trabalho de ProgramaÃ§Ã£o da disciplina de Estrutura de Dados (IFES - Campus Serra), do Prof. Thiago M. PaixÃ£o.
-
-O programa, em C, lÃª os times e as partidas do Campeonato Computacional de Futebol a partir de arquivos CSV, apura o desempenho de cada time, monta a tabela de classificaÃ§Ã£o, imprime o resumo do campeonato e grava a tabela em `classificacao.csv`. Ele roda do inÃ­cio ao fim, sem menu e sem interaÃ§Ã£o com o usuÃ¡rio.
+Trabalho de Programação da disciplina de Estrutura de Dados, cursada em IFES - Campus Serra, com o orientador Thiago Paixão.
 
 ## Integrantes
 
 | Nome | MatrÃ­cula |
 |------|-----------|
-| Pedro Lucas Bittencourt Moraes | PREENCHER |
+| Pedro Lucas Bittencourt Moraes | 2026bsi0330 |
+| Heitor Silva Ribeiro | 2026bsi0054 |
 
-## Como executar
+# Descrição do Código
+O programa em C postado irá ler os times e as partidas do campeonato de futebol a partir de arquivos de entrada CSV. A partir dessa leitura, coletar os resultados de cada partida e apura o desempenho de cada time, monta a tabela de classificação com os times de acordo com os resultados das partidas, imprime o resumo do campeonato, a tabela de classificação e grava a tabela em um arquivo `classificacao.csv`.
 
-Requisitos: `gcc` e `make` (testado em Linux com GCC 11).
+
+## Como executar o código em C
 
 ```bash
 make
 ./campeonato
 ```
+-> Make para compilar o código e ./campeonato para executar.
 
-Para remover os arquivos gerados (objetos, executÃ¡vel e `classificacao.csv`):
+Para remover os arquivos gerados pelo make file que são os objetos, o arquivo executavel e `classificacao.csv`, basta:
 
 ```bash
 make clean
 ```
 
-O programa lÃª os arquivos `times.csv` e `partidas.csv` da pasta em que Ã© executado e grava `classificacao.csv` nessa mesma pasta.
+O programa faz a leitura dos arquivos de entrada, times.csv e partidas.csv da pasta em que são executados e grava a tabela de classificação em um arquivo classivicacao.csv que vai ficar na mesma pasta.
 
 ### CenÃ¡rios de teste
 
-O arquivo `times.csv` Ã© sempre o mesmo. Para testar um cenÃ¡rio, copie o arquivo de partidas correspondente para `partidas.csv` e execute o programa:
+O arquivo `times.csv` não muda, somente as partidas ocorridas no campeonato. Para realizar o caso de teste de diferentes cenários de partidas ocorridas, basta copia o arquivo de partidas correspondente para `partidas.csv` e executar o programa. Exemplo: 
 
 ```bash
-cp partidas_vazio.csv partidas.csv     # campeonato nÃ£o iniciado
-cp partidas_parcial.csv partidas.csv   # campeonato em andamento (20 de 45 partidas)
-cp partidas_completo.csv partidas.csv  # campeonato encerrado (45 de 45 partidas)
+cp partidas_vazio.csv partidas.csv     # campeonato ainda não iniciado com nenhuma partida acontecida.
+cp partidas_parcial.csv partidas.csv   # campeonato ainda em andamento com apenas 20 de 45 partidas acontecidas.
+cp partidas_completo.csv partidas.csv  # campeonato já finalizado com as 45 de 45 partidas concluidas
 ./campeonato
 ```
 
-O `partidas.csv` deste repositÃ³rio contÃ©m o cenÃ¡rio completo.
+O `partidas.csv` postado nesse repositório possui o arquivo de entrada 'partidas_completo.csv' copiado. Então, ao executar irá retornar o resumo e classificação do campeonato de acordo com os resultados obtidos nas 45 partidas. 
 
-## Estrutura do repositÃ³rio
+## Estrutura do repositório
 
 ```
 .
