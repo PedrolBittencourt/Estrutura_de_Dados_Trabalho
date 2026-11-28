@@ -47,44 +47,55 @@ O `partidas.csv` postado nesse repositório possui o arquivo de entrada 'partida
 
 ```
 .
-â”œâ”€â”€ Makefile
-â”œâ”€â”€ README.md
-â”œâ”€â”€ main.c            programa principal (orquestra as quatro etapas)
-â”œâ”€â”€ team.h / team.c           TAD Team
-â”œâ”€â”€ teamlist.h / teamlist.c   TAD TeamList (lista duplamente encadeada)
-â”œâ”€â”€ match.h / match.c         TAD Match
-â”œâ”€â”€ matchlist.h / matchlist.c TAD MatchList (lista encadeada)
-â”œâ”€â”€ leitura.h / leitura.c       carga dos arquivos CSV
-â”œâ”€â”€ resultados.h / resultados.c apuraÃ§Ã£o e classificaÃ§Ã£o
-â”œâ”€â”€ saida.h / saida.c       relatÃ³rio na tela e gravaÃ§Ã£o do CSV
-â”œâ”€â”€ times.csv
-â””â”€â”€ partidas.csv
+Makefile
+README.md
+main.c                      programa principal 
+team.h e team.c             TAD Team.
+teamlist.h e teamlist.c     TAD TeamList feita com lista duplamente encadeada.
+match.h e match.c           TAD Match.
+matchlist.h e matchlist.c   TAD MatchList feita com lista encadeada.
+leitura.h e leitura.c       Leitura dos arquivos CSV.
+resultados.h e resultados.c apuração dos resultados das partidas e criação da classificação.
+saida.h e saida.c           Resumo na tela após executar e gravação em um arquivo csv.
+times.csv
+partidas.csv
 ```
 
-## Etapas do programa
+## Etapas que acontecem no programa
 
-1. **Carga** (`leitura`): lÃª `times.csv` e `partidas.csv`, ignorando a primeira linha (cabeÃ§alho), e guarda os dados em listas encadeadas.
-2. **ApuraÃ§Ã£o** (`resultados_apurar`): percorre as partidas e, para cada uma, registra o resultado nos dois times envolvidos.
-3. **ClassificaÃ§Ã£o** (`resultados_classificar`): cria uma nova lista, inserindo os times um a um de forma ordenada.
-4. **RelatÃ³rio** (`saida`): imprime a tabela e o resumo do campeonato e grava `classificacao.csv`.
+1. **Carga** (`leitura`): Nessa etapa irá acontecer a leitura dos arquivos `times.csv` e `partidas.csv`, ignorando sempre a primeira linha que apresenta o cabeçalho e guarda os dados em listas encadeada.
+2. **Apuração** (`resultados_apurar`): Nessa etapa, irá percorre todas as partidas lidas e, para cada uma partida, irá registrar o resultado para os dois times que participaram da partida.
+3. **Classificação** (`resultados_classificar`): Nessa etapa, será criado uma nova lista para que os times sejam inseridos um a um de forma ordenada.
+4. **Relatório** (`saida`): Nessa etapa, irá imprimir a tabela de classificação e o resumo do campeonato e por fim irá gravar em um arquivo `classificacao.csv`.
 
 ## Principais TADs
 
-Todos os TADs sÃ£o opacos: a `struct` Ã© definida no `.c` e sÃ³ Ã© acessada pelas funÃ§Ãµes declaradas no `.h`.
+Os TADs sÃ£o opacos: as `struct` são definidas no `.c` e são acessadas pelas funções declaradas no `.h`.
 
-- **Team**: identificaÃ§Ã£o (ID e nome) e estatÃ­sticas acumuladas (vitÃ³rias, empates, derrotas, gols marcados e gols sofridos). Oferece `team_register_result`, que registra o resultado de uma partida, alÃ©m de `team_goal_difference` e `team_points`. O saldo de gols e os pontos ganhos **nÃ£o sÃ£o armazenados**: sÃ£o sempre calculados a partir dos demais campos. TambÃ©m oferece `team_ranks_before`, que implementa os critÃ©rios de classificaÃ§Ã£o.
-- **TeamList**: coleÃ§Ã£o de times implementada com **lista duplamente encadeada**, com ponteiros para o primeiro e para o Ãºltimo nÃ³ e o tamanho. Permite inserÃ§Ã£o no fim (`tl_append`), inserÃ§Ã£o ordenada (`tl_insert_ranked`), acesso por posiÃ§Ã£o (`tl_get`) e busca por ID (`tl_find_by_id`).
-- **Match**: uma partida, com os campos do arquivo `partidas.csv` (ID, IDs dos dois times e gols de cada um). Oferece `match_goal_margin`, a diferenÃ§a absoluta de gols.
-- **MatchList**: coleÃ§Ã£o de partidas implementada com **lista simplesmente encadeada**, com ponteiro para o Ãºltimo nÃ³, o que torna a inserÃ§Ã£o no fim O(1), mantendo a ordem do arquivo. Oferece `ml_biggest_margin`, que devolve a partida com a maior diferenÃ§a de gols.
+- **Team**: Na estrutura possui a identificação dos times pelo ID e nome, e estatísticas acumuladas como: vitórias, empates, derrotas, gols marcados e gols sofridos. Oferece `team_register_result`, que registra o resultado de uma partida, e também possui `team_goal_difference` e `team_points`. O saldo de gols e os pontos ganhos não são armazenados e sim são calculados a partir dos demais campos. Além disso, oferece `team_ranks_before`, que fica responsável por implementar os critérios de classificação.
+  
+- **TeamList**: Estrutura responsável por armazenar a coleção de times implementada com listas duplamente encadeadas com ponteiros para o primeiro e para o último nó e o tamanho que representa a quantidade de times que a lista possui. A lista Permite inserir novos times no fim com tl_append, inserção ordenada com tl_insert_ranked, acesso pela posição com tl_get e busca pelo ID do time com tl_find_by_id.
 
-## Principais decisÃµes de implementaÃ§Ã£o
+- **Match**: Estrutura de uma partida com os mesmos campos do arquivo `partidas.csv` que são: ID, IDs dos dois times e gols de cada um. Possui `match_goal_margin` que representa a diferença de gols de um time para o outro.
 
-- **CritÃ©rios de classificaÃ§Ã£o**: pontos ganhos, vitÃ³rias, saldo de gols, gols marcados e, por Ãºltimo, menor ID. A regra estÃ¡ em um Ãºnico lugar, `team_ranks_before`, e como o ID Ã© Ãºnico nunca hÃ¡ empate total.
-- **OrdenaÃ§Ã£o por inserÃ§Ã£o ordenada**: nÃ£o hÃ¡ algoritmo de ordenaÃ§Ã£o separado. A classificaÃ§Ã£o Ã© uma segunda `TeamList` na qual cada time Ã© inserido na posiÃ§Ã£o correta, percorrendo a lista atÃ© achar o primeiro time que ele deve preceder.
-- **LiberaÃ§Ã£o de memÃ³ria**: a lista de classificaÃ§Ã£o guarda os **mesmos ponteiros** de `Team` da lista original. Por isso existem duas funÃ§Ãµes de liberaÃ§Ã£o: `tl_free` libera nÃ³s e times, e `tl_free_shallow` libera apenas os nÃ³s. No fim do programa, a classificaÃ§Ã£o Ã© liberada com `tl_free_shallow` e a lista original com `tl_free`, evitando `free` duplo.
-- **CampeÃ£o ou LÃ­der**: o resumo usa "CampeÃ£o" apenas quando o nÃºmero de partidas lidas Ã© igual ao total do campeonato, calculado como `n * (n - 1) / 2` para `n` times (45 para 10 times). Caso contrÃ¡rio, usa "LÃ­der".
-- **Empates no resumo**: no melhor ataque e na melhor defesa, a lista jÃ¡ estÃ¡ na ordem da classificaÃ§Ã£o e sÃ³ se troca o time quando o novo Ã© estritamente melhor, entÃ£o vale o mais bem classificado. Na maior goleada, sÃ³ se troca a partida quando a diferenÃ§a Ã© estritamente maior, entÃ£o vale a primeira do arquivo. Se todas as partidas terminaram empatadas, o resumo informa que nÃ£o houve goleada.
-- **Campeonato nÃ£o iniciado**: se nenhuma partida foi lida, o resumo traz apenas a quantidade de partidas e um aviso. A tabela sai zerada e, pelo critÃ©rio do menor ID, na ordem dos IDs.
-- **Alinhamento da tabela**: `printf` com `%-Ns` conta bytes, nÃ£o caracteres, e "Ãµ" de "ESCorpiÃµes" ocupa 2 bytes. A funÃ§Ã£o `imprimir_nome` (em `saida.c`) conta os bytes de continuaÃ§Ã£o UTF-8 (`10xxxxxx`) e os desconta do tamanho, para completar o preenchimento com o nÃºmero certo de espaÃ§os.
-- **Robustez na leitura**: linhas em branco, linhas mal formatadas e finais de linha `\r\n` sÃ£o tratados. Times com ID repetido e partidas invÃ¡lidas (time inexistente, os dois times iguais ou gols negativos) sÃ£o ignorados com um aviso em `stderr`. Falhas de `fopen` e de `malloc` sÃ£o verificadas, e a memÃ³ria jÃ¡ alocada Ã© liberada antes de encerrar com cÃ³digo de erro.
-- **ModularizaÃ§Ã£o**: cada mÃ³dulo tem uma responsabilidade clara. Os TADs nÃ£o conhecem arquivos nem a saÃ­da na tela; a leitura estÃ¡ em `leitura`, a regra do campeonato em `resultados` e a apresentaÃ§Ã£o em `saida`. O `main.c` apenas encadeia as etapas e libera a memÃ³ria.
+- **MatchList**: Estrutura que representa a coleção de partidas implementada com lista simplesmente encadeada, utilizando ponteiro para o ultimo nó, que torna a inserção no fim O(1), mantendo a ordem do arquivo. Possui `ml_biggest_margin`, que irá devolver a partida com a maior diferença de gols de um time para o outro.
+
+## Principais Decisões
+
+- **Critérios de Classificação**: Os critérios de classificação são os pontos ganhos, a quantidade de vitórias, saldo de gols que o time possui, quantidade de gols marcados e menor ID. A regra fica em um único lucas `team_ranks_before` e nunca haverá um empate total pois nenhum time possui ID igual ao outro.
+
+- **Ordenação por Inserção Ordenada**: Para a inserção ordenada, não é utilizado nenhum algoritmo separado para ordenação. A classificação dos times é uma segunda `TeamList` na qual cada time é inserido já na sua posição correta na classificação, percorrendo a lista até o time que deve ser precedido ser encontrado.
+
+- **Liberação de memória**: A lista de classificação guarda os **mesmos ponteiros** de `Team` da lista original. Por isso existem duas funções diferentes de liberação de memória: `tl_free` que ficou responsável por liberar os nós e os times e `tl_free_shallow` que libera apenas os nós. No fim do programa, a classificação é liberada com `tl_free_shallow` e a lista original com `tl_free`, evitando `free` duplo.
+  
+- **Campeão ou Líder do Campeonato**: O resumo irá utilizar "Campeão" apenas quando o número de partidas lidas são iguais ao total de partidas do campeonato, calculado como `n * (n - 1) / 2` para `n` times sendo 45 partidas para 10 times, pois cada time vai jogar com todos os outros do campeonato uma única vez. Caso contrário, quando o campeonato ainda não tiver se encerrado, usa "Lider".
+
+- **Empates no resumo**: no melhor ataque e na melhor defesa, a lista já está na ordem da classificação e só se troca o time quando o novo é estritamente melhor, então vale o mais bem classificado. Já para a maior goleada, só se troca a partida quando a diferença é estritamente maior, então vale a primeira do arquivo. Se todas as partidas terminaram empatadas, o resumo informa que não houve goleada.
+
+- **Campeonato não iniciado**: Em caso que nenhuma partida foi lida, o resumo irá trazer apenas a quantidade de partidas e um aviso para o usuário. Assim, a tabela sairá zerada na ordem dos IDs.
+
+- **Alinhamento da tabela**: `printf` com `%-Ns` conta bytes, não caracteres, e "õ" de "ESCorpiões" ocupa 2 bytes. A função `imprimir_nome` (em `saida.c`) conta os bytes de continuação UTF-8 (`10xxxxxx`) e os desconta do tamanho, para completar o preenchimento com o número certo de espaços.
+
+- **Robustez na leitura**: linhas em branco, linhas mal formatadas e finais de linha `\r\n` são tratados. Times com ID repetido e partidas inválidas com time inexistente, os dois times iguais ou até mesmo gols negativos, são ignoradas com um aviso em `stderr`. Falhas de `fopen` e de `malloc` são sempre verificadas na hora, e a memória já alocada é liberada antes de encerrar com código de erro.
+
+- **Modularização**: Cada módulo do programa tem uma responsabilidade clara. Os TADs não conhecem os arquivos de entrada e nem a saída na tela; a leitura dos arquivos fica em `leitura`, já a regra do campeonato fica em `resultados` e a apresentação fica em `saida`. O `main.c` apenas encadeia as etapas e libera a memória alocada.
