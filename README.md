@@ -5,7 +5,7 @@ Trabalho de Programação da disciplina de Estrutura de Dados, cursada em IFES -
 
 ## Integrantes
 
-| Nome | MatrÃ­cula |
+| Nome | Matrícula |
 |------|-----------|
 | Pedro Lucas Bittencourt Moraes | 2026bsi0330 |
 | Heitor Silva Ribeiro | 2026bsi0054 |
