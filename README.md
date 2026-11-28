@@ -10,7 +10,7 @@ Trabalho de Programação da disciplina de Estrutura de Dados, cursada em IFES -
 | Pedro Lucas Bittencourt Moraes | 2026bsi0330 |
 | Heitor Silva Ribeiro | 2026bsi0054 |
 
-# Descrição do Código
+## Descrição do Código
 O programa em C postado irá ler os times e as partidas do campeonato de futebol a partir de arquivos de entrada CSV. A partir dessa leitura, coletar os resultados de cada partida e apura o desempenho de cada time, monta a tabela de classificação com os times de acordo com os resultados das partidas, imprime o resumo do campeonato, a tabela de classificação e grava a tabela em um arquivo `classificacao.csv`.
 
 
@@ -28,9 +28,9 @@ Para remover os arquivos gerados pelo make file que são os objetos, o arquivo e
 make clean
 ```
 
-O programa faz a leitura dos arquivos de entrada, times.csv e partidas.csv da pasta em que são executados e grava a tabela de classificação em um arquivo classivicacao.csv que vai ficar na mesma pasta.
+O programa faz a leitura dos arquivos de entrada, times.csv e partidas.csv da pasta em que são executados e grava a tabela de classificação em um arquivo classificacao.csv que vai ficar na mesma pasta.
 
-### CenÃ¡rios de teste
+## Casos de teste
 
 O arquivo `times.csv` não muda, somente as partidas ocorridas no campeonato. Para realizar o caso de teste de diferentes cenários de partidas ocorridas, basta copia o arquivo de partidas correspondente para `partidas.csv` e executar o programa. Exemplo: 
 
