@@ -7,8 +7,8 @@ Trabalho de Programação da disciplina de Estrutura de Dados, cursada em IFES -
 
 | Nome | Matrícula |
 |------|-----------|
-| Pedro Lucas Bittencourt Moraes | 2026bsi0330 |
-| Heitor Silva Ribeiro | 2026bsi0054 |
+| Pedro Lucas Bittencourt Moraes | 202602bsi0330 |
+| Heitor Silva Ribeiro | 202602bsi0054 |
 
 ## Descrição do Código
 O programa em C postado irá ler os times e as partidas do campeonato de futebol a partir de arquivos de entrada CSV. A partir dessa leitura, o programa vai coletar os resultados de cada partida e apura o desempenho de cada time, monta a tabela de classificação com os times de acordo com os resultados das partidas, imprime o resumo do campeonato, a tabela de classificação e grava a tabela em um arquivo `classificacao.csv`.
